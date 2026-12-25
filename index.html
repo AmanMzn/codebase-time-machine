@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codebase Time Machine – why does this code look like this?</title>
+<meta name="description" content="Explain the history of a file, function or line range using the GitHub API, entirely in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <h1>⏳ Codebase Time Machine</h1>
+  <p>Why does this code look like this? Trace a file's history, its origin, risk, and the PRs behind it.</p>
+</header>
+<main>
+  <form id="form" class="card" autocomplete="off">
+    <div class="grid">
+      <label>Repository
+        <input id="repo" value="sindresorhus/is-plain-obj" placeholder="owner/repo" required>
+      </label>
+      <label>File path
+        <input id="path" value="index.js" placeholder="src/file.js" required>
+      </label>
+      <label>Symbol or line range <span class="opt">(optional)</span>
+        <input id="target" placeholder="myFunction or 10,40">
+      </label>
+      <label>GitHub token <span class="opt">(optional)</span>
+        <input id="token" type="password" placeholder="ghp_… raises rate limit" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="go" type="submit">Travel through time</button>
+      <span class="hint">Runs in your browser. The token is kept in memory only and sent solely to api.github.com.</span>
+    </div>
+  </form>
+  <section id="status" class="status" role="status" aria-live="polite" hidden></section>
+  <section id="summary" class="card" hidden></section>
+  <section id="timeline" class="timeline"></section>
+</main>
+<footer>MIT · <a href="https://github.com/AmanMzn/codebase-time-machine">source on GitHub</a></footer>
+<script src="app.js"></script>
+</body>
+</html>
